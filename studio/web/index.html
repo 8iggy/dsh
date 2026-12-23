@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光屿 · 图像工作室</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><strong><i></i>光屿</strong><small id="connection">连接中</small></header>
+
+<main>
+<section class="hero">
+<h1>这一刻，想画什么？</h1>
+<div class="composer">
+<textarea id="prompt" aria-label="画面描述" rows="3" placeholder="用中文描述画面，例如：黄昏的海边小镇，橘色灯火倒映在水面，胶片质感…"></textarea>
+<div class="row" id="assets" hidden><img id="refPic" alt="参考图"><small id="size"></small><button id="removeRef">移除参考图</button><img id="maskPic" hidden alt="蒙版"><button id="removeMask" hidden>移除蒙版</button></div>
+<div class="row tools">
+<input hidden id="ref" type="file" accept="image/png,image/jpeg,image/webp"><button id="pick">＋ 参考图</button>
+<input hidden id="mask" type="file" accept="image/png,image/jpeg,image/webp"><button id="stencil" hidden title="请上传与参考图尺寸相同的蒙版">＋ 蒙版</button>
+<select id="ratio" aria-label="画面比例"><option value="2:3">竖图 2:3</option><option value="1:1">方图 1:1</option><option value="3:2">横图 3:2</option></select>
+<small id="original" hidden>沿用原图比例</small>
+<select id="count" aria-label="生成数量"><option value="1">1 张</option><option value="2">2 张</option><option value="3">3 张</option><option value="4">4 张</option></select>
+<button class="primary" id="create" disabled>✦　开始创作</button></div>
+<label class="row range" id="amount" hidden>改动幅度<input type="range" id="strength" min="0" max="100" value="45"><output for="strength">45%</output></label>
+</div>
+</section>
+<section class="row galleryHead"><h2>作品集 <small id="total"></small></h2><button id="stars" aria-pressed="false">♡ 收藏</button><label><input type="checkbox" id="extend" disabled autocomplete="off"> 下滑续图</label></section>
+<div id="gallery"></div><p id="empty">正在读取作品…</p><button id="more" hidden>沿用上次创作，再画 1 张</button>
+</main>
+<dialog id="detail" aria-label="作品详情"><div class="viewer">
+<div class="stage"><img id="full" alt="当前作品"></div>
+<section class="side"><div class="row"><h2>作品详情</h2><button id="close" aria-label="关闭">×</button></div>
+<div class="row"><button id="favorite"></button><a id="download" download>下载</a><button id="upscale">高清放大</button><button id="reuse">用作参考图</button></div>
+<h3>版本历史</h3><div id="history"></div>
+<div id="messages"></div>
+<textarea id="change" rows="3" aria-label="修改要求" placeholder="想怎样改这张图？例如：把天空换成晚霞…"></textarea>
+<label class="row range">改动幅度<input type="range" id="editStrength" min="0" max="100" value="45"><output for="editStrength">45%</output></label>
+<button class="primary" id="send">发送修改 ↑</button></section></div></dialog>
+<div id="feedback"><div id="toast" role="status" hidden></div><div id="progress" hidden><span id="status" role="status"></span><button id="stop">停止</button></div></div>
+</body></html>

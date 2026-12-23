@@ -1,0 +1,12 @@
+*
+!*/
+!/README.md
+!/.gitignore
+!/studio/studio.py
+!/studio/prompt.py
+!/studio/engine.py
+!/studio/web_server.py
+!/studio/web/index.html
+!/studio/web/app.js
+!/studio/web/style.css
+!/local-sd/gen_pro.py
